@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloomio — квіти та подарунки</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --pink:#e9b8b9;
+  --dark:#292421;
+  --cream:#faf7f2;
+  --muted:#817873;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;color:var(--dark);background:#fff}
+button,input{font:inherit}
+button{cursor:pointer}
+header{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:10}
+.logo{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;letter-spacing:1px}
+.logo span{color:#c78388}
+nav{display:flex;gap:30px}
+nav a{text-decoration:none;color:var(--dark);font-size:14px}
+nav a:hover{color:#c78388}
+.cart{border:0;background:var(--dark);color:white;padding:12px 18px;border-radius:30px}
+.hero{min-height:570px;background:linear-gradient(90deg,rgba(0,0,0,.48),rgba(0,0,0,.05)),url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1800') center/cover;display:flex;align-items:center;padding:8%}
+.hero-content{color:white;max-width:550px}
+.eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:12px;margin-bottom:20px}
+h1,h2,h3{font-family:'Playfair Display',serif}
+h1{font-size:clamp(42px,6vw,72px);line-height:1.08;margin-bottom:22px}
+.hero p{font-size:17px;line-height:1.7;margin-bottom:30px}
+.primary{background:#c78388;color:white;border:0;padding:15px 28px;border-radius:3px;text-decoration:none;display:inline-block}
+.primary:hover{background:#ad686e}
+section{padding:75px 7%}
+.section-heading{text-align:center;margin-bottom:38px}
+.section-heading h2{font-size:42px;margin-bottom:12px}
+.section-heading p{color:var(--muted)}
+.filters{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:35px}
+.filter{border:1px solid #ddd;background:white;padding:10px 20px;border-radius:30px}
+.filter.active,.filter:hover{background:var(--dark);color:white;border-color:var(--dark)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:25px}
+.product{background:#fff}
+.product img{width:100%;height:270px;object-fit:cover;background:var(--cream)}
+.product-info{padding:15px 2px}
+.product-info h3{font-size:21px;margin-bottom:8px}
+.product-info p{color:var(--muted);font-size:13px;margin-bottom:12px}
+.price-row{display:flex;align-items:center;justify-content:space-between}
+.price{font-weight:700}
+.add{background:var(--dark);color:white;border:0;padding:10px 14px;border-radius:3px}
+.add:hover{background:#c78388}
+.banner{background:var(--cream);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:50px}
+.banner img{width:100%;height:400px;object-fit:cover}
+.banner h2{font-size:42px;margin-bottom:20px}
+.banner p{color:var(--muted);line-height:1.8;margin-bottom:25px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center}
+.feature{padding:20px}
+.feature .icon{font-size:32px;margin-bottom:15px}
+.feature h3{font-size:23px;margin-bottom:10px}
+.feature p{color:var(--muted);font-size:14px;line-height:1.6}
+.contact{background:#f8f3ef;text-align:center}
+.contact h2{font-size:42px;margin-bottom:15px}
+.contact p{color:var(--muted);line-height:1.8}
+footer{background:#292421;color:#fff;padding:35px 7%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{color:#c7bfba;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:30;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.modal-box{background:white;padding:30px;max-width:450px;width:100%;max-height:90vh;overflow:auto;position:relative}
+.modal-box h2{font-size:30px;margin-bottom:20px}
+.close{position:absolute;right:18px;top:15px;border:0;background:none;font-size:25px}
+.modal-box input{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ddd}
+.modal-box label{font-size:13px}
+.modal-box .primary{width:100%;margin-top:12px}
+.cart-item{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee;gap:10px}
+.cart-item button{border:0;background:none;color:#b55}
+.total{font-weight:700;text-align:right;margin:20px 0}
+.empty{text-align:center;color:var(--muted);padding:20px}
+@media(max-width:850px){
+ .products{grid-template-columns:repeat(2,1fr)}
+ nav{gap:12px}
+ .banner{gap:25px}
+}
+@media(max-width:600px){
+ header{padding:0 5%;height:68px}
+ .logo{font-size:25px}
+ nav{display:none}
+ .hero{min-height:500px;padding:8% 6%}
+ section{padding:55px 6%}
+ .section-heading h2,.banner h2,.contact h2{font-size:34px}
+ .products{gap:15px}
+ .product img{height:190px}
+ .product-info h3{font-size:18px}
+ .add{padding:9px;font-size:12px}
+ .banner{grid-template-columns:1fr}
+ .banner img{height:270px}
+ .features{grid-template-columns:1fr}
+ footer{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">bloom<span>io</span>.</div>
+ <nav>
+  <a href="#home">Головна</a>
+  <a href="#catalog">Каталог</a>
+  <a href="#about">Про нас</a>
+  <a href="#contacts">Контакти</a>
+ </nav>
+ <button class="cart" onclick="openCart()">Кошик (<span id="count">0</span>)</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">Квіти, які говорять за тебе</div>
+  <h1>Даруйте емоції разом із Bloomio</h1>
+  <p>Особливі букети та подарунки для найважливіших моментів вашого життя.</p>
+  <a class="primary" href="#catalog">Обрати букет</a>
+ </div>
+</section>
+
+<section id="catalog">
+ <div class="section-heading">
+  <h2>Наш каталог</h2>
+  <p>Знайдіть ідеальний подарунок для особливої людини</p>
+ </div>
+ <div class="filters">
+  <button class="filter active" onclick="filterProducts('all',this)">Усі товари</button>
+  <button class="filter" onclick="filterProducts('flowers',this)">Букети</button>
+  <button class="filter" onclick="filterProducts('roses',this)">Троянди</button>
+  <button class="filter" onclick="filterProducts('gifts',this)">Подарунки</button>
+ </div>
+ <div class="products" id="products"></div>
+</section>
+
+<section class="banner" id="about">
+ <div>
+  <div class="eyebrow">Наша філософія</div>
+  <h2>Маленькі деталі створюють великі емоції</h2>
+  <p>Bloomio — це простір красивих квітів і продуманих подарунків. Ми віримо, що кожен букет може розповісти історію, передати почуття та зробити звичайний день особливим.</p>
+  <a href="#catalog" class="primary">Переглянути каталог</a>
+ </div>
+ <img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?w=900" alt="Квітковий букет">
+</section>
+
+<section>
+ <div class="section-heading">
+  <h2>Чому обирають Bloomio?</h2>
+  <p>Ми подбали про кожну деталь</p>
+ </div>
+ <div class="features">
+  <div class="feature"><div class="icon">🌷</div><h3>Свіжі квіти</h3><p>Ретельно відбираємо квіти та створюємо стильні композиції.</p></div>
+  <div class="feature"><div class="icon">🎁</div><h3>Красиве пакування</h3><p>Кожне замовлення оформлюємо з любов'ю та увагою.</p></div>
+  <div class="feature"><div class="icon">🚚</div><h3>Зручна доставка</h3><p>Допомагаємо зробити приємний сюрприз у потрібний момент.</p></div>
+ </div>
+</section>
+
+<section class="contact" id="contacts">
+ <h2>Зробіть чийсь день особливим</h2>
+ <p>Маєте запитання або хочете оформити замовлення?</p>
+ <p>Телефон: +38 (000) 000-00-00</p>
+ <p>Email: hello@bloomio.com</p>
+ <p>Instagram: @bloomio.flowers</p>
+</section>
+</main>
+
+<footer>
+ <div class="logo">bloom<span>io</span>.</div>
+ <p>© 2026 Bloomio. Усі права захищені.</p>
+ <p>Квіти та подарунки з любов'ю.</p>
+</footer>
+
+<div class="modal" id="modal" onclick="outsideClose(event)">
+ <div class="modal-box">
+  <button class="close" onclick="closeModal()">×</button>
+  <div id="modalContent"></div>
+ </div>
+</div>
+
+<script>
+const items = [
+ {id:1,name:'Pink Dream',category:'flowers',price:1250,desc:'Ніжний букет у рожевих відтінках',img:'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700'},
+ {id:2,name:'Classic Roses',category:'roses',price:1600,desc:'Класичні червоні троянди',img:'https://images.unsplash.com/photo-1548586196-aa5803b77379?w=700'},
+ {id:3,name:'Soft Mood',category:'flowers',price:1450,desc:'Ніжна композиція для особливого дня',img:'https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?w=700'},
+ {id:4,name:'White Elegance',category:'flowers',price:1800,desc:'Елегантний букет у білих тонах',img:'https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=700'},
+ {id:5,name:'Red Passion',category:'roses',price:2100,desc:'Розкішний букет червоних троянд',img:'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=700'},
+ {id:6,name:'Flower Box',category:'flowers',price:1950,desc:'Квіткова композиція у стильній коробці',img:'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=700'},
+ {id:7,name:'Sweet Gift',category:'gifts',price:850,desc:'Подарунковий набір для приємного сюрпризу',img:'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=700'},
+ {id:8,name:'Teddy Love',category:'gifts',price:990,desc:'Милий подарунок для близької людини',img:'https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=700'}
+];
+let cart=[];
+function renderProducts(category='all'){
+ const list=category==='all'?items:items.filter(p=>p.category===category);
+ document.getElementById('products').innerHTML=list.map(p=>`
+ <article class="product">
+  <img src="${p.img}" alt="${p.name}">
+  <div class="product-info">
+   <h3>${p.name}</h3><p>${p.desc}</p>
+   <div class="price-row"><span class="price">${p.price.toLocaleString('uk-UA')} грн</span>
+   <button class="add" onclick="addToCart(${p.id})">Додати +</button></div>
+  </div>
+ </article>`).join('');
+}
+function filterProducts(category,button){
+ document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ renderProducts(category);
+}
+function addToCart(id){
+ const product=items.find(p=>p.id===id);
+ const found=cart.find(p=>p.id===id);
+ if(found)found.qty++;else cart.push({...product,qty:1});
+ updateCount();
+ showToast('Товар додано до кошика!');
+}
+function updateCount(){
+ document.getElementById('count').textContent=cart.reduce((s,p)=>s+p.qty,0);
+}
+function showModal(html){
+ document.getElementById('modalContent').innerHTML=html;
+ document.getElementById('modal').classList.add('show');
+}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function outsideClose(e){if(e.target.id==='modal')closeModal()}
+function openCart(){
+ if(!cart.length){showModal('<h2>Ваш кошик</h2><p class="empty">Поки що кошик порожній 🌸</p>');return}
+ let total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+ showModal(`<h2>Ваш кошик</h2>
+ ${cart.map(p=>`<div class="cart-item"><span>${p.name} × ${p.qty}</span><span>${p.price*p.qty} грн <button onclick="removeItem(${p.id})">×</button></span></div>`).join('')}
+ <div class="total">Разом: ${total} грн</div>
+ <button class="primary" onclick="checkout()">Оформити замовлення</button>`);
+}
+function removeItem(id){cart=cart.filter(p=>p.id!==id);updateCount();openCart()}
+function checkout(){
+ showModal(`<h2>Оформлення замовлення</h2>
+ <form onsubmit="sendOrder(event)">
+ <label>Ваше ім'я</label><input required placeholder="Ім'я">
+ <label>Номер телефону</label><input required type="tel" placeholder="+380...">
+ <label>Адреса доставки</label><input required placeholder="Місто, вулиця, будинок">
+ <label>Коментар до замовлення</label><input placeholder="Побажання">
+ <button class="primary" type="submit">Підтвердити замовлення</button>
+ </form>`);
+}
+function sendOrder(e){
+ e.preventDefault();
+ cart=[];updateCount();
+ showModal('<h2>Дякуємо за замовлення! 🌷</h2><p>Ваше замовлення оформлено в демонстраційному режимі.</p><button class="primary" onclick="closeModal()">Чудово</button>');
+}
+function showToast(message){
+ const toast=document.createElement('div');
+ toast.textContent=message;
+ toast.style='position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#292421;color:white;padding:14px 22px;z-index:50;border-radius:30px';
+ document.body.appendChild(toast);
+ setTimeout(()=>toast.remove(),2000);
+}
+renderProducts();
+</script>
+</body>
+</html>
